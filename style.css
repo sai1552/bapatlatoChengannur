@@ -1,0 +1,296 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Sora:wght@400;600;700&display=swap');
+
+:root {
+  --bg: #f3f5fb;
+  --bg-grid: rgba(42, 52, 120, .06);
+  --card: #ffffff;
+  --ink: #1b2250;
+  --muted: #6a7195;
+  --line: #e4e8f5;
+  --brand: #3b3fd8;
+  --brand-2: #00b4a6;
+  --accent: #ff8a1f;
+  --row-hover: #eef0ff;
+  --shadow: 0 6px 20px rgba(40, 50, 120, .08);
+  --shadow-hover: 0 14px 34px rgba(59, 63, 216, .20);
+  --radius: 14px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1230;
+    --bg-grid: rgba(255, 255, 255, .04);
+    --card: #171c44;
+    --ink: #e9ecff;
+    --muted: #9aa3d6;
+    --line: #262d63;
+    --brand: #7b80ff;
+    --brand-2: #2fe0cf;
+    --accent: #ffa64d;
+    --row-hover: #1f2658;
+    --shadow: 0 6px 20px rgba(0, 0, 0, .35);
+    --shadow-hover: 0 14px 34px rgba(0, 0, 0, .55);
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 40px 20px 70px;
+  font-family: 'Sora', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color: var(--ink);
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(var(--bg-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--bg-grid) 1px, transparent 1px);
+  background-size: 34px 34px;
+  min-height: 100vh;
+}
+
+
+h2 {
+  max-width: 1100px;
+  margin: 0 auto 28px;
+  font-size: clamp(1.4rem, 3.2vw, 2.2rem);
+  font-weight: 700;
+  letter-spacing: -.02em;
+  background: linear-gradient(90deg, var(--brand), var(--brand-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  position: relative;
+  padding-bottom: 18px;
+  animation: slideIn .7s ease both;
+}
+h2::before {
+  content: "🚆";
+  -webkit-text-fill-color: initial;
+  margin-right: 10px;
+}
+/* railway track under the title */
+h2::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 6px;
+  background:
+    repeating-linear-gradient(90deg, var(--muted) 0 3px, transparent 3px 16px) 0 0 / 100% 2px no-repeat,
+    repeating-linear-gradient(90deg, var(--brand) 0 10px, transparent 10px 20px) 0 5px / 100% 2px no-repeat;
+  opacity: .55;
+  border-radius: 4px;
+}
+
+
+table {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  border: 0;
+  border-collapse: separate;
+  border-spacing: 0 10px;
+  font-size: .92rem;
+}
+
+th, td {
+  border: 0;
+  padding: 14px 16px;
+  text-align: left;
+  vertical-align: middle;
+}
+
+
+th {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: linear-gradient(135deg, var(--brand), #5a2fd0);
+  color: #fff;
+  font-size: .72rem;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  box-shadow: 0 8px 18px rgba(59, 63, 216, .28);
+}
+th:first-child { border-radius: var(--radius) 0 0 var(--radius); }
+th:last-child  { border-radius: 0 var(--radius) var(--radius) 0; }
+
+
+tr:not(:first-child) td {
+  background: var(--card);
+  box-shadow: var(--shadow);
+  transition: background .25s ease, box-shadow .25s ease;
+}
+tr:not(:first-child) td:first-child {
+  border-radius: var(--radius) 0 0 var(--radius);
+  border-left: 5px solid var(--brand-2);
+}
+tr:not(:first-child) td:last-child {
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+
+
+tr:not(:first-child) {
+  animation: rise .55s cubic-bezier(.2, .8, .2, 1) both;
+  animation-delay: .5s;
+}
+tr:nth-child(2)  { animation-delay: .05s; }
+tr:nth-child(3)  { animation-delay: .10s; }
+tr:nth-child(4)  { animation-delay: .15s; }
+tr:nth-child(5)  { animation-delay: .20s; }
+tr:nth-child(6)  { animation-delay: .25s; }
+tr:nth-child(7)  { animation-delay: .30s; }
+tr:nth-child(8)  { animation-delay: .35s; }
+tr:nth-child(9)  { animation-delay: .40s; }
+tr:nth-child(10) { animation-delay: .45s; }
+
+
+table:hover tr:not(:first-child):not(:hover) { opacity: .62; transition: opacity .25s; }
+tr:not(:first-child):hover { transform: translateY(-3px) scale(1.008); position: relative; z-index: 2; }
+tr:not(:first-child):hover td {
+  background: var(--row-hover);
+  box-shadow: var(--shadow-hover);
+}
+tr:not(:first-child) { transition: transform .25s ease, opacity .25s ease; }
+
+
+
+td:nth-child(1) {
+  width: 64px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-weight: 600;
+  color: var(--brand-2);
+  text-align: center;
+}
+/* Name */
+td:nth-child(2) {
+  font-weight: 600;
+  letter-spacing: .01em;
+  text-transform: capitalize;
+}
+/* Seat */
+td:nth-child(3) {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: .85rem;
+  font-weight: 600;
+  color: var(--accent);
+  white-space: nowrap;
+}
+/* Age */
+td:nth-child(4), th:nth-child(4) { text-align: center; width: 70px; color: var(--muted); }
+/* PNR */
+td:nth-child(5) {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: .85rem;
+  letter-spacing: .06em;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+/* ---------- Download button ---------- */
+td a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--brand), var(--brand-2));
+  color: #fff;
+  font-size: .8rem;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 6px 14px rgba(59, 63, 216, .28);
+  transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
+}
+td a::before { content: "⬇"; font-size: .85em; transition: transform .25s ease; }
+td a:hover  { transform: translateY(-2px); filter: brightness(1.08); box-shadow: 0 10px 20px rgba(59, 63, 216, .38); }
+td a:hover::before { transform: translateY(2px); }
+td a:active { transform: scale(.96); }
+td a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+/* rows with an empty link: show clearly that the ticket is missing */
+td a[href=""] {
+  font-size: 0;
+  background: transparent;
+  color: var(--muted);
+  box-shadow: none;
+  border: 1.5px dashed var(--muted);
+  pointer-events: none;
+  filter: none;
+}
+td a[href=""]::before { content: none; }
+td a[href=""]::after  { content: "Ticket pending"; font-size: .78rem; font-weight: 500; }
+
+/* ---------- Mobile: each row becomes a card ---------- */
+@media (max-width: 760px) {
+  body { padding: 24px 14px 50px; }
+  table, tbody { display: block; }
+  tr:first-child { display: none; }          /* hide header row */
+  table { border-spacing: 0; }
+
+  tr:not(:first-child) {
+    display: block;
+    margin-bottom: 16px;
+    background: var(--card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    border-left: 6px solid var(--brand-2);
+    overflow: hidden;
+  }
+  tr:not(:first-child) td,
+  tr:not(:first-child) td:first-child,
+  tr:not(:first-child) td:last-child {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    width: auto;
+    text-align: right;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    background: transparent;
+    padding: 10px 16px;
+    border-bottom: 1px dashed var(--line);
+  }
+  tr:not(:first-child) td:last-child { border-bottom: 0; padding-bottom: 14px; }
+  td::before {
+    font-family: 'Sora', sans-serif;
+    font-size: .68rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: var(--muted);
+    text-align: left;
+  }
+  td:nth-child(1)::before { content: "S.No"; }
+  td:nth-child(2)::before { content: "Passenger"; }
+  td:nth-child(3)::before { content: "Seat"; }
+  td:nth-child(4)::before { content: "Age"; }
+  td:nth-child(5)::before { content: "PNR"; }
+  td:nth-child(6)::before { content: "Ticket"; }
+  td:nth-child(1), td:nth-child(4) { width: auto; text-align: right; }
+  td:nth-child(2) { font-size: 1rem; }
+  table:hover tr:not(:first-child):not(:hover) { opacity: 1; }
+  tr:not(:first-child):hover { transform: none; }
+}
+
+/* ---------- Print ---------- */
+@media print {
+  body { background: #fff; color: #000; padding: 0; }
+  h2 { -webkit-text-fill-color: #000; color: #000; background: none; }
+  h2::after, td a::before { display: none; }
+  th { background: #222; box-shadow: none; position: static; }
+  tr:not(:first-child) td { box-shadow: none; border-bottom: 1px solid #ccc; }
+  tr, table:hover tr { opacity: 1 !important; transform: none !important; animation: none !important; }
+  td a { background: none; color: #000; box-shadow: none; padding: 0; text-decoration: underline; }
+}
+
+/* ---------- Motion ---------- */
+@keyframes rise    { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes slideIn { from { opacity: 0; transform: translateX(-24px); } to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
